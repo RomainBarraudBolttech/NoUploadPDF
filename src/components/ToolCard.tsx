@@ -37,22 +37,12 @@ export function ToolCard({ tool }: ToolCardProps) {
     </div>
   );
 
-  if (isReady) {
-    return (
-      <Link
-        href={`/${tool.slug}`}
-        className="group block rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition duration-150 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
-      >
-        {cardContent}
-      </Link>
-    );
-  }
-
   return (
-    <article
-      className="group rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-colors hover:border-slate-300/90"
+    <Link
+      href={`/${tool.slug}`}
+      className="group block rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition duration-150 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
     >
       {cardContent}
-    </article>
+    </Link>
   );
 }

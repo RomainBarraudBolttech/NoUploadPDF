@@ -11,7 +11,7 @@ Keep each task small enough for one chat, and tick its checkbox (`- [x]`) once a
     - `src/app/layout.tsx` or Next.js App Router metadata resolves the new icon cleanly.
     - `npm run lint`, `npm run typecheck`, and `npm run build:webpack` pass.
 
-- [ ] **Task 2: Give every PDF tool its own page from the registry (still coming soon)**
+- [x] **Task 2: Give every PDF tool its own page from the registry (still coming soon)**
   - Add a dynamic App Router route (`src/app/[slug]/page.tsx`) generated from `TOOLS` in `src/lib/tools/registry.ts` using `generateStaticParams`, rendering a consistent coming-soon view with a back link to `/` and returning `notFound()` for unknown slugs. Keep `ToolCard` linking to `/<slug>` (or show coming-soon state while linking cleanly so every tool URL is reachable).
   - **Done criteria**:
     - All 11 slugs from `src/lib/tools/registry.ts` build and render their tool name, description, group, and coming-soon notice.

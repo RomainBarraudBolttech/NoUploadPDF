@@ -38,3 +38,14 @@ Update the relevant decision record here whenever a technical or workflow choice
 - **What it costs**:
   - Adds branch, PR, and review overhead even for small changes.
   - Uses GitHub Actions CI minutes and Vercel Hobby preview build quota on each push.
+
+## ADR-004: Tool URLs come from a fixed slug in the tool registry, never the display name
+
+- **Question**: Should a tool page's URL path be derived from its display `name` or from a fixed `slug` field?
+- **Decision**: Derive every tool page's URL strictly from its fixed `slug` field in `src/lib/tools/registry.ts` (`ToolDefinition.slug` in `src/lib/tools/types.ts`), never from `name`.
+- **Why**:
+  - **Stable links**: Renaming a tool's user-facing `name` (for copy, clarity, or localization) will never change its route or break bookmarks and shared links.
+  - **Single source of truth**: `generateStaticParams`, route lookup, and `ToolCard` links all read the exact same `slug` property.
+- **What it costs**:
+  - Changing a tool's URL later requires intentionally editing `slug` (and adding a redirect if old links must stay valid), rather than happening automatically on rename.
+  - Every new tool must explicitly define a URL-safe, unique `slug` in `src/lib/tools/registry.ts`.

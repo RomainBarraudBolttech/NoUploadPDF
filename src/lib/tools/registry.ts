@@ -108,3 +108,11 @@ export const TOOLS: readonly ToolDefinition[] = [
     status: "coming-soon",
   },
 ];
+
+export function getToolBySlug(slug: string): ToolDefinition | undefined {
+  return TOOLS.find((tool) => tool.slug === slug);
+}
+
+export function getToolGroupLabel(group: ToolGroup): string {
+  return TOOL_GROUPS.find((entry) => entry.id === group)?.label ?? group;
+}
