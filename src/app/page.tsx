@@ -1,8 +1,26 @@
-import { Check, Lock, ShieldCheck } from "lucide-react";
+import { Check, Cpu, Download, FileText, Lock, ShieldCheck } from "lucide-react";
 import { ToolCard } from "@/components/ToolCard";
 import { TOOL_GROUPS, TOOLS } from "@/lib/tools/registry";
 
 const TRUST_POINTS = ["No uploads", "No sign-up", "Free"] as const;
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: "1",
+    title: "Choose a PDF",
+    icon: FileText,
+  },
+  {
+    step: "2",
+    title: "Your browser does the work",
+    icon: Cpu,
+  },
+  {
+    step: "3",
+    title: "Download the result",
+    icon: Download,
+  },
+] as const;
 
 export default function Home() {
   return (
@@ -52,6 +70,38 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section
+          aria-labelledby="how-it-works-heading"
+          className="mx-auto mt-10 max-w-4xl"
+        >
+          <h2
+            id="how-it-works-heading"
+            className="mb-3 text-center text-xs font-semibold tracking-wide text-slate-500 uppercase"
+          >
+            How it works
+          </h2>
+          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {HOW_IT_WORKS_STEPS.map(({ step, title, icon: Icon }) => (
+              <li
+                key={step}
+                className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-xs"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-100 bg-sky-50/80 text-sky-700">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-slate-400">
+                    Step {step}
+                  </p>
+                  <p className="text-sm font-semibold tracking-tight text-slate-900">
+                    {title}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <div className="mt-12 space-y-10 sm:mt-16">
