@@ -22,6 +22,8 @@ Use `npm run build:webpack` when you check the build locally.
 
 NoUploadPDF is a collection of PDF tools that run entirely in the browser. User files are processed locally and never uploaded to a server.
 
+Start from the spec in `docs/requirements.md`, `docs/decisions.md`, and `docs/tasks.md`: tick completed tasks off in `docs/tasks.md`, and update a decision record in `docs/decisions.md` whenever a decision changes.
+
 ## Where things live
 
 - `src/app/` — App Router pages, layout, and global styles
