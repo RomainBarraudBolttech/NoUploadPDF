@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "./node_modules/.bin/next dev",
-    "build": "./node_modules/.bin/next build",
+    "build": "next build",
+    "build:webpack": "./node_modules/.bin/next build --webpack",
     "start": "./node_modules/.bin/next start",
-    "lint": "./node_modules/.bin/eslint"
+    "lint": "./node_modules/.bin/eslint",
+    "typecheck": "./node_modules/.bin/next typegen && ./node_modules/.bin/tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "^1.97.0",
