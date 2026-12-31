@@ -17,3 +17,24 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 <!-- END:nextjs-agent-upgrade -->
 
 Use `npm run build:webpack` when you check the build locally.
+
+## What NoUploadPDF is
+
+NoUploadPDF is a collection of PDF tools that run entirely in the browser. User files are processed locally and never uploaded to a server.
+
+## Where things live
+
+- `src/app/` — App Router pages, layout, and global styles
+- `src/components/` — Shared UI components (`ToolCard`, `ToolIcon`)
+- `src/lib/tools/registry.ts` and `src/lib/tools/types.ts` — Tool registry and type definitions
+
+## Verification commands
+
+- `npm run lint` — Run ESLint
+- `npm run typecheck` — Run `next typegen` and TypeScript type checking (`tsc --noEmit`)
+- `npm run build:webpack` — Verify the local production build with webpack
+
+## Code rules
+
+- Keep new code lines under about 120 characters.
+- Do not reformat existing files.
