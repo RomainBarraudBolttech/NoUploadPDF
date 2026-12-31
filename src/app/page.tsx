@@ -49,7 +49,7 @@ export default function Home() {
             Free PDF Toolbox · No servers, no accounts
           </p>
           <h1 className="mt-5 text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-            Your files never leave your computer
+            Your files never leave your compter
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
             Every NoUploadPDF tool runs directly inside your browser. Open a
