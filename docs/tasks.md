@@ -4,7 +4,7 @@ Keep each task small enough for one chat, and tick its checkbox (`- [x]`) once a
 
 ## Foundation
 
-- [ ] **Task 1: Replace the default Next.js favicon with the NoUploadPDF icon**
+- [x] **Task 1: Replace the default Next.js favicon with the NoUploadPDF icon**
   - Replace `src/app/favicon.ico` (and add `src/app/icon.svg` if helpful for crisp scaling) with a custom icon depicting a PDF page with a lock in the site's one accent colour (`#0069a8` / Tailwind `sky-700`, documented in `docs/requirements.md`).
   - **Done criteria**:
     - Default Vercel/Next.js triangle/favicon is replaced with a PDF-page-with-lock icon using `#0069a8`.
