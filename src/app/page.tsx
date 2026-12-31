@@ -17,7 +17,7 @@ const HOW_IT_WORKS_STEPS = [
   },
   {
     step: "3",
-    title: "Download the result",
+    title: "Download the finished file",
     icon: Download,
   },
 ] as const;
