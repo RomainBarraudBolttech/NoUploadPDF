@@ -18,6 +18,15 @@ Taken from `src/components/ToolCard.tsx`, `src/app/page.tsx`, and `src/app/globa
 - **Neutrals**: `slate-50` (`#f8fafc`) page background, `white` card surfaces, and `slate-900` (`#0f172a`) text and header emblem.
 - **Status indicators**: `emerald` (`emerald-50` to `emerald-800`) reserved strictly for the "100% browser-based" privacy badge, trust checkmarks, and "Ready" tool status pills.
 
+## Home Page & Global Navigation
+
+- **First-screen clarity and tool visibility**: When a visitor lands on `/`, the first screen must immediately communicate what NoUploadPDF does (free, browser-local PDF tools with zero uploads) and show every tool (all 11 tools across the four groups) without scrolling on a standard desktop viewport.
+- **Global top navigation menu**: Every page shares a top navigation bar containing:
+  - The site brand linking to `/`.
+  - One dropdown menu per tool group (`Organize`, `Convert`, `Edit`, `Optimize`), generated from `TOOL_GROUPS` and `TOOLS` in `src/lib/tools/registry.ts` so every tool route is accessible from any page.
+  - An **About** link to `/about`.
+- **About page (`/about`)**: A dedicated page explaining how browser-local PDF processing works and why user files never leave the device, moving detailed explanatory copy off the home page's first screen.
+
 ## Functional Scope: The 11 PDF Tools
 
 All tools are defined in `src/lib/tools/registry.ts` and displayed on the home page across four groups:

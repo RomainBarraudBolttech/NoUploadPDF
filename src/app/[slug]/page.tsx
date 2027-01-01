@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Clock } from "lucide-react";
 import { ToolIcon } from "@/components/ToolIcon";
 import {
   TOOLS,
@@ -48,54 +48,12 @@ export default async function ToolPage({ params }: PageProps<"/[slug]">) {
     "focus-visible:outline-sky-600";
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200/80 bg-white/85 backdrop-blur-xs">
-        <div
-          className={
-            "mx-auto flex max-w-6xl items-center justify-between " +
-            "px-4 py-4 sm:px-6 lg:px-8"
-          }
-        >
-          <Link
-            href="/"
-            className={`flex items-center gap-2.5 rounded-lg ${focusRing}`}
-          >
-            <div
-              className={
-                "flex h-9 w-9 items-center justify-center rounded-xl " +
-                "bg-slate-900 text-white shadow-xs"
-              }
-            >
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <span
-              className={
-                "text-lg font-semibold tracking-tight text-slate-900"
-              }
-            >
-              NoUploadPDF
-            </span>
-          </Link>
-
-          <div
-            className={
-              "inline-flex items-center gap-1.5 rounded-full border " +
-              "border-emerald-200/80 bg-emerald-50/80 px-3 py-1 " +
-              "text-xs font-medium text-emerald-800"
-            }
-          >
-            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>100% browser-based</span>
-          </div>
-        </div>
-      </header>
-
-      <main
-        className={
-          "mx-auto w-full max-w-3xl flex-1 px-4 py-10 " +
-          "sm:px-6 sm:py-14 lg:px-8"
-        }
-      >
+    <main
+      className={
+        "mx-auto w-full max-w-3xl flex-1 px-4 py-10 " +
+        "sm:px-6 sm:py-14 lg:px-8"
+      }
+    >
         <Link
           href="/"
           className={
@@ -221,22 +179,6 @@ export default async function ToolPage({ params }: PageProps<"/[slug]">) {
             </Link>
           </div>
         </section>
-      </main>
-
-      <footer className="border-t border-slate-200/80 bg-white/70">
-        <div
-          className={
-            "mx-auto flex max-w-6xl flex-col items-center " +
-            "justify-between gap-2 px-4 py-6 text-xs text-slate-500 " +
-            "sm:flex-row sm:px-6 lg:px-8"
-          }
-        >
-          <p className="font-medium text-slate-700">NoUploadPDF</p>
-          <p>
-            All processing stays local in your browser. Zero server uploads.
-          </p>
-        </div>
-      </footer>
-    </div>
+    </main>
   );
 }
