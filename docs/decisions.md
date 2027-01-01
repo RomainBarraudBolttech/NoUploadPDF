@@ -60,3 +60,14 @@ Update the relevant decision record here whenever a technical or workflow choice
 - **What it costs**:
   - Home page copy and card spacing must stay compact enough for all 11 tools to fit in one desktop screen, relying on `/about` for deeper explanation.
   - The shared header needs accessible dropdown behavior (keyboard navigation, outside-click/Escape dismissal, and responsive mobile layout) across every route.
+
+## ADR-006: Use `@cantoo/pdf-lib` in the Web Worker and `pdfjs-dist` only for thumbnails
+
+- **Question**: Which PDF libraries should run PDF edits in the Web Worker and draw page thumbnails in the UI?
+- **Decision**: Use `@cantoo/pdf-lib` inside `src/lib/pdf-engine/` for all PDF modifications, and use `pdfjs-dist` (`pdf.js`) only on the UI side to read page counts and render page thumbnails onto `<canvas>`.
+- **Why**:
+  - **Active maintenance**: The original `pdf-lib` package has had no release since 2021, whereas `@cantoo/pdf-lib` is an actively maintained fork with ongoing fixes and up-to-date TypeScript types.
+  - **Clean separation**: Keeping `@cantoo/pdf-lib` inside the DOM-free Web Worker (`src/lib/pdf-engine/`) while `pdf.js` handles canvas thumbnail rendering avoids mixing DOM code into the engine.
+- **What it costs**:
+  - Two PDF libraries are bundled for tool pages (`@cantoo/pdf-lib` for the engine worker and `pdfjs-dist` plus its worker for thumbnails).
+  - Future tool implementations must target `@cantoo/pdf-lib`'s API and behavior.
