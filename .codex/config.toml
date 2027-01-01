@@ -6,3 +6,7 @@ extends = ":workspace"
 
 [permissions.no-secrets.filesystem.":workspace_roots"]
 "**/.env*" = "deny"
+
+[permissions.no-secrets.network]
+enabled = true
+mode = "full"
