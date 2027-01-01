@@ -26,14 +26,14 @@ Keep each task small enough for one chat, and tick its checkbox (`- [x]`) once a
     - `/about` builds and explains how NoUploadPDF processes files locally in the browser.
     - `npm run lint`, `npm run typecheck`, and `npm run build:webpack` pass.
 
-- [ ] **Task 4: Build the shared tool shell component**
+- [x] **Task 4: Build the shared tool shell component**
   - Create a reusable shell component (for example `src/components/ToolShell.tsx`) with header/back link to `/`, "100% browser-based" privacy indicator, file dropzone/picker with file list and clear/remove actions, tool-specific options slot, processing progress/error banner, and result download action using the `#0069a8` / `sky-700` accent colour.
   - **Done criteria**:
     - Tool pages render inside the shared shell without duplicating layout or dropzone code.
     - File validation, clear/reset, loading state, and error display work cleanly on desktop and mobile viewports.
     - `npm run lint`, `npm run typecheck`, and `npm run build:webpack` pass.
 
-- [ ] **Task 5: Build the Web Worker PDF engine foundation**
+- [x] **Task 5: Build the Web Worker PDF engine foundation**
   - Set up the client-side PDF library (such as `pdf-lib`) and create a typed Web Worker + main-thread client bridge under `src/lib/pdf-engine/` obeying `src/lib/pdf-engine/AGENTS.md` (no DOM, React, `window`, `fetch`, or telemetry; one PDF operation per file).
   - **Done criteria**:
     - Worker boots cleanly under both `npm run dev` and `npm run build:webpack` without network calls.
