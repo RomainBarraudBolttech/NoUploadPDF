@@ -49,3 +49,14 @@ Update the relevant decision record here whenever a technical or workflow choice
 - **What it costs**:
   - Changing a tool's URL later requires intentionally editing `slug` (and adding a redirect if old links must stay valid), rather than happening automatically on rename.
   - Every new tool must explicitly define a URL-safe, unique `slug` in `src/lib/tools/registry.ts`.
+
+## ADR-005: Compact first-screen home page with a global group-dropdown menu and About page
+
+- **Question**: How should the home page show both what the site does and all 11 tools immediately, and how should visitors navigate across pages?
+- **Decision**: Replace the tall home hero and "How it works" section with a concise first-screen intro above a compact tool grid so all 11 tools are visible without scrolling on a standard desktop viewport, move detailed explanation to `/about`, and render a shared top navigation bar on every page with one registry-driven dropdown per tool group (`TOOL_GROUPS` / `TOOLS`) plus an **About** link.
+- **Why**:
+  - **Immediate clarity**: Visitors understand the site's purpose and see every tool the moment `/` loads, instead of scrolling past a full-screen hero.
+  - **Consistent navigation**: Keeping the group dropdowns and About link in one shared header across all pages lets visitors switch tools from anywhere while keeping `src/lib/tools/registry.ts` as the single source of truth.
+- **What it costs**:
+  - Home page copy and card spacing must stay compact enough for all 11 tools to fit in one desktop screen, relying on `/about` for deeper explanation.
+  - The shared header needs accessible dropdown behavior (keyboard navigation, outside-click/Escape dismissal, and responsive mobile layout) across every route.
